@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPath — AI Career Advisor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">🎓</div>
+        <div>
+          <span class="logo-title">EduPath</span>
+          <span class="logo-sub">AI Career Advisor</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#options" class="nav-link">Features</a>
+        <a href="#chat" class="nav-link">Chat Now</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Powered by AI · Langflow Agent</div>
+      <h1 class="hero-title">Your Personalized<br/><span class="accent">Career Roadmap</span><br/>Starts Here</h1>
+      <p class="hero-sub">Ask anything about careers, courses, colleges, scholarships, and skill gaps. Get intelligent, tailored guidance in seconds.</p>
+      <div class="hero-actions">
+        <a href="#chat" class="btn btn-primary">Start a Conversation</a>
+        <a href="#options" class="btn btn-outline">Explore Features</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>500+</strong><span>Career Paths</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>24/7</strong><span>AI Available</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>Free</strong><span>To Use</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4 FEATURE OPTIONS ===== -->
+  <section class="options" id="options">
+    <div class="section-inner">
+      <h2 class="section-title">What Would You Like Help With?</h2>
+      <p class="section-sub">Choose a topic below to send a focused prompt to the AI advisor, or type your own question in the chat.</p>
+
+      <div class="cards">
+
+        <div class="card" data-prompt="I want to explore career paths. Can you suggest top career options based on current job market trends, salary potential, and growth opportunities for a student interested in technology and science?">
+          <div class="card-icon" style="background:#dbeafe; color:#1d4ed8;">🚀</div>
+          <h3>Career Path Explorer</h3>
+          <p>Discover career paths aligned with your interests, skills, and the latest job-market demand across industries.</p>
+          <ul class="card-features">
+            <li>Top trending job roles</li>
+            <li>Salary benchmarks</li>
+            <li>Industry growth outlook</li>
+          </ul>
+          <button class="card-btn" onclick="usePrompt(this)">Explore Careers →</button>
+        </div>
+
+        <div class="card" data-prompt="Help me plan my education roadmap. What degrees, certifications, and online courses should I pursue to become a Data Scientist? Include top universities, online platforms, and estimated timelines.">
+          <div class="card-icon" style="background:#dcfce7; color:#15803d;">📚</div>
+          <h3>Education Roadmap</h3>
+          <p>Get a step-by-step academic plan — from undergraduate degrees to certifications — tailored to your target career.</p>
+          <ul class="card-features">
+            <li>University & college recommendations</li>
+            <li>Online course suggestions</li>
+            <li>Timeline & milestones</li>
+          </ul>
+          <button class="card-btn" onclick="usePrompt(this)">Plan My Education →</button>
+        </div>
+
+        <div class="card" data-prompt="Analyze my skill gaps for a career in Software Engineering. What technical and soft skills should I focus on learning? Also suggest free and paid resources to build those skills efficiently.">
+          <div class="card-icon" style="background:#fef9c3; color:#a16207;">🧠</div>
+          <h3>Skill Gap Analyzer</h3>
+          <p>Identify the skills you need to acquire, the tools to learn, and the best resources to bridge your skill gaps fast.</p>
+          <ul class="card-features">
+            <li>Technical skill assessment</li>
+            <li>Soft skills guidance</li>
+            <li>Free & paid resources</li>
+          </ul>
+          <button class="card-btn" onclick="usePrompt(this)">Analyze My Skills →</button>
+        </div>
+
+        <div class="card" data-prompt="Tell me about scholarships, grants, and financial aid options available for international and domestic students pursuing higher education in STEM fields. Include deadlines, eligibility, and application tips.">
+          <div class="card-icon" style="background:#fce7f3; color:#9d174d;">🏆</div>
+          <h3>Scholarships & Funding</h3>
+          <p>Find scholarships, grants, and financial aid programs that match your profile — locally and internationally.</p>
+          <ul class="card-features">
+            <li>Merit & need-based scholarships</li>
+            <li>Application deadlines</li>
+            <li>Eligibility criteria</li>
+          </ul>
+          <button class="card-btn" onclick="usePrompt(this)">Find Scholarships →</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAT SECTION ===== -->
+  <section class="chat-section" id="chat">
+    <div class="section-inner">
+      <h2 class="section-title">Chat with Your AI Advisor</h2>
+      <p class="section-sub">Ask anything — career decisions, college admissions, resume tips, interview prep, or life advice for students.</p>
+
+      <div class="chat-container">
+        <div class="chat-toolbar">
+          <div class="chat-toolbar-left">
+            <div class="status-dot"></div>
+            <span>EduPath AI is online</span>
+          </div>
+          <button class="clear-btn" onclick="clearChat()">Clear Chat</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="message ai-message">
+            <div class="avatar ai-avatar">🎓</div>
+            <div class="bubble">
+              <p>Hi! I'm your EduPath AI Career Advisor. I'm here to help you navigate your educational journey and career decisions.</p>
+              <p>You can ask me about <strong>career paths</strong>, <strong>college recommendations</strong>, <strong>scholarships</strong>, <strong>skill development</strong>, <strong>resume tips</strong>, or anything else related to your future!</p>
+              <p>What would you like to explore today?</p>
+              <span class="msg-time">Now</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-prompts">
+          <button class="qp-btn" onclick="sendQuick('What are the highest-paying careers in 2025?')">💼 Highest-paying careers</button>
+          <button class="qp-btn" onclick="sendQuick('How do I get into a top university?')">🏫 Get into top university</button>
+          <button class="qp-btn" onclick="sendQuick('What skills does a software engineer need?')">💻 Software engineer skills</button>
+          <button class="qp-btn" onclick="sendQuick('How do I write a strong resume?')">📄 Resume writing tips</button>
+        </div>
+
+        <div class="chat-input-area">
+          <textarea
+            id="userInput"
+            placeholder="Ask your career question… (e.g. 'Should I study Computer Science or Data Science?')"
+            rows="2"
+            onkeydown="handleKey(event)"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for a new line</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about-section" id="about">
+    <div class="section-inner about-grid">
+      <div class="about-text">
+        <h2>About EduPath</h2>
+        <p>EduPath is an AI-powered educational career advisor built on a <strong>Langflow agent</strong> — a powerful no-code AI workflow platform. It leverages large language models to provide personalized, up-to-date guidance for students at every stage of their academic and professional journey.</p>
+        <p>Whether you're a high-school student exploring options, an undergraduate deciding on a major, or a graduate professional pivoting careers — EduPath has context-aware answers for you.</p>
+        <div class="tech-badges">
+          <span class="badge">Langflow Agent</span>
+          <span class="badge">LLM Powered</span>
+          <span class="badge">REST API</span>
+          <span class="badge">HTML · CSS · JS</span>
+        </div>
+      </div>
+      <div class="about-steps">
+        <h3>How It Works</h3>
+        <div class="step"><div class="step-num">1</div><div><strong>You ask a question</strong><br/>Type your career or education question in the chat.</div></div>
+        <div class="step"><div class="step-num">2</div><div><strong>AI processes it</strong><br/>Your question is sent to the Langflow agent via REST API.</div></div>
+        <div class="step"><div class="step-num">3</div><div><strong>Get smart guidance</strong><br/>The AI returns personalized, contextual advice in seconds.</div></div>
+        <div class="step"><div class="step-num">4</div><div><strong>Explore & refine</strong><br/>Follow up, dig deeper, and build your roadmap step by step.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>EduPath AI Career Advisor &copy; 2025 · Powered by Langflow &amp; LLM Technology</p>
+    <p class="footer-sub">For educational and guidance purposes only. Always verify information with official academic institutions.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
